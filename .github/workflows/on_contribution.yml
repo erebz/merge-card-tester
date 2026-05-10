@@ -1,0 +1,23 @@
+name: Generate Merge Card
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [main]  # Remplace par ta branche par défaut
+
+jobs:
+  generate-card:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write  # Autorise à poster des commentaires sur les PR
+      discussions: write    # Autorise à poster dans les discussions (si nécessaire)
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Generate Merge Card
+        uses: erebz/merge-card@main  # Remplace par la version/branche que tu testes
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}  # Token automatique fourni par GitHub
+
